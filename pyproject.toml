@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phongthuy-corpus"
+version = "0.1.0"
+description = "Open, machine-checkable corpus of Vietnamese phong thủy and building-regulation rules for floor plans"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "phong-thuy-corpus contributors"}]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+phongthuy = "phongthuy.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["phongthuy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

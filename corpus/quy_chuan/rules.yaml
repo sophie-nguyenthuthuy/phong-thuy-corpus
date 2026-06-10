@@ -1,0 +1,158 @@
+school: quy_chuan
+school_label: "Quy chuẩn / tiêu chuẩn xây dựng Việt Nam"
+school_sources:
+  - "QCVN 04:2021/BXD — Quy chuẩn kỹ thuật quốc gia về Nhà chung cư"
+  - "TCVN 9411:2012 — Nhà ở liên kế, tiêu chuẩn thiết kế"
+notes: >
+  Đây là lớp ràng buộc pháp quy đặt CẠNH các luật phong thủy — mục tiêu của
+  corpus là kiểm tra đồng thời ba lớp: công năng, phong thủy, quy chuẩn.
+  Trường locator ghi điều khoản khi đã đối chiếu bản gốc; locator_note đánh
+  dấu các con số mới đối chiếu qua nguồn thứ cấp (cần pin trang/mục khi có
+  bản PDF gốc trong tay).
+
+rules:
+  - id: QC-001
+    ten: "Phòng ngủ căn hộ ≥ 9 m²"
+    name_en: "Apartment bedroom usable area >= 9 m2"
+    school: quy_chuan
+    status: stable
+    severity: major
+    tags: [phong_ngu, dien_tich]
+    applies_to: {building_types: [can_ho]}
+    predicate:
+      fn: qc_room_min_area
+      args: {room_type: phong_ngu, min_m2: 9}
+    rationale_vi: "Diện tích sử dụng tối thiểu của phòng ngủ trong căn hộ chung cư."
+    sources:
+      - {type: regulation, ref: "QCVN 04:2021/BXD", locator: null, locator_note: "đối chiếu qua tổng hợp thuvienphapluat; cần pin mục khi có bản gốc"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+      - {fixture: nha_ong_nghich, expect: not_applicable}
+
+  - id: QC-002
+    ten: "Diện tích sử dụng căn hộ ≥ 25 m²"
+    name_en: "Apartment total usable area >= 25 m2"
+    school: quy_chuan
+    status: stable
+    severity: critical
+    tags: [can_ho, dien_tich]
+    applies_to: {building_types: [can_ho]}
+    predicate:
+      fn: qc_unit_min_total_area
+      args: {min_m2: 25}
+    rationale_vi: "Căn hộ chung cư phải có diện tích sử dụng tối thiểu 25 m²."
+    sources:
+      - {type: regulation, ref: "QCVN 04:2021/BXD", locator: null, locator_note: "đối chiếu qua tổng hợp thuvienphapluat"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: QC-003
+    ten: "Thông thủy phòng ở căn hộ ≥ 2,6 m"
+    name_en: "Habitable room clear height >= 2.6 m (apartments)"
+    school: quy_chuan
+    status: stable
+    severity: major
+    tags: [chieu_cao]
+    applies_to: {building_types: [can_ho]}
+    predicate:
+      fn: qc_room_min_clear_height
+      args: {room_types: [phong_khach, phong_ngu, phong_an], min_m: 2.6}
+    rationale_vi: "Chiều cao thông thủy tối thiểu của phòng ở trong căn hộ."
+    sources:
+      - {type: regulation, ref: "QCVN 04:2021/BXD", locator: null, locator_note: "đối chiếu qua tổng hợp thuvienphapluat"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: QC-004
+    ten: "Thông thủy bếp / khu vệ sinh căn hộ ≥ 2,3 m"
+    name_en: "Kitchen and bathroom clear height >= 2.3 m (apartments)"
+    school: quy_chuan
+    status: stable
+    severity: minor
+    tags: [chieu_cao, bep, wc]
+    applies_to: {building_types: [can_ho]}
+    predicate:
+      fn: qc_room_min_clear_height
+      args: {room_types: [bep, wc], min_m: 2.3}
+    rationale_vi: "Chiều cao thông thủy tối thiểu của bếp và khu vệ sinh trong căn hộ."
+    sources:
+      - {type: regulation, ref: "QCVN 04:2021/BXD", locator: null, locator_note: "đối chiếu qua tổng hợp thuvienphapluat"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: QC-005
+    ten: "Bề rộng vế thang nhà liên kế ≥ 0,9 m"
+    name_en: "Row-house stair flight width >= 0.9 m"
+    school: quy_chuan
+    status: stable
+    severity: major
+    tags: [cau_thang, thoat_nan]
+    applies_to: {building_types: [nha_ong]}
+    predicate:
+      fn: qc_stairs_min_width
+      args: {min_m: 0.9}
+    rationale_vi: "Thang trong nhà liên kế đồng thời là đường thoát nạn chính."
+    sources:
+      - {type: standard, ref: "TCVN 9411:2012", locator: null, locator_note: "kèm bậc rộng ≥ 0,25 m, cổ bậc ≤ 0,19 m; đối chiếu qua tổng hợp"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+      - {fixture: can_ho_bac, expect: not_applicable}
+
+  - id: QC-006
+    ten: "Thông thủy tầng trệt nhà liên kế ≥ 3,6 m (có lửng: ≥ 2,7 m)"
+    name_en: "Row-house ground floor clear height >= 3.6 m (2.7 m with mezzanine)"
+    school: quy_chuan
+    status: stable
+    severity: minor
+    tags: [chieu_cao]
+    applies_to: {building_types: [nha_ong]}
+    predicate:
+      fn: qc_ground_floor_min_height
+      args: {min_m: 3.6, mezzanine_min_m: 2.7}
+    rationale_vi: "Chiều cao tầng một (trệt) của nhà ở liên kế."
+    sources:
+      - {type: standard, ref: "TCVN 9411:2012", locator: null, locator_note: "đối chiếu qua tổng hợp luatvietnam"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: QC-007
+    ten: "Nhà liên kế ≤ 6 tầng; hẻm < 6 m thì ≤ 4 tầng"
+    name_en: "Row house <= 6 storeys; <= 4 when alley narrower than 6 m"
+    school: quy_chuan
+    status: stable
+    severity: major
+    tags: [so_tang, quy_hoach]
+    applies_to: {building_types: [nha_ong]}
+    predicate:
+      fn: qc_max_floors
+      args: {max_default: 6, max_narrow_alley: 4, alley_threshold_m: 6.0}
+    rationale_vi: "Giới hạn tầng cao của nhà ở liên kế theo bề rộng đường/hẻm tiếp cận."
+    sources:
+      - {type: standard, ref: "TCVN 9411:2012", locator: null, locator_note: "đối chiếu qua tổng hợp luatvietnam"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: QC-008
+    ten: "Phòng ngủ căn hộ phải có chiếu sáng tự nhiên"
+    name_en: "Apartment bedrooms require natural lighting"
+    school: quy_chuan
+    status: stable
+    severity: major
+    tags: [phong_ngu, chieu_sang]
+    applies_to: {building_types: [can_ho]}
+    predicate:
+      fn: qc_room_requires_window
+      args: {room_type: phong_ngu}
+    rationale_vi: "Phòng ngủ phải được thông gió và chiếu sáng tự nhiên."
+    sources:
+      - {type: regulation, ref: "QCVN 04:2021/BXD", locator: null, locator_note: "đối chiếu qua tổng hợp thuvienphapluat"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}

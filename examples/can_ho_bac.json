@@ -1,0 +1,32 @@
+{
+  "id": "can_ho_bac",
+  "_comment": "Căn hộ 72m2 hướng Bắc (Tý), vận 9: vượng tinh đáo hướng (hướng tinh 9 tại cung Khảm) — đạt HK-001 và toàn bộ nhóm quy chuẩn QCVN 04:2021/BXD. Gia chủ nữ 1990 (Cấn, Tây tứ) CỐ Ý lệch trạch: cùng mặt bằng này Huyền Không khen mà Bát Trạch chê — minh họa xung đột trường phái ở mức bản vẽ.",
+  "meta": {
+    "building_type": "can_ho",
+    "facing_deg": 0,
+    "north_deg": 0,
+    "floors": 1
+  },
+  "owner": {"birth_year": 1990, "gender": "nu"},
+  "levels": [
+    {
+      "level": 0,
+      "clear_height_m": 2.7,
+      "rooms": [
+        {"id": "phong_khach", "type": "phong_khach", "x": 0, "y": 0, "w": 4, "h": 9},
+        {"id": "phong_ngu", "type": "phong_ngu", "x": 4, "y": 0, "w": 4, "h": 5, "attrs": {"window": true}},
+        {"id": "bep", "type": "bep", "x": 4, "y": 5, "w": 2, "h": 2},
+        {"id": "phong_an", "type": "phong_an", "x": 4, "y": 7, "w": 2, "h": 2},
+        {"id": "kho", "type": "kho", "x": 6, "y": 5, "w": 2, "h": 2},
+        {"id": "wc", "type": "wc", "x": 6, "y": 7, "w": 2, "h": 2, "clear_height_m": 2.4}
+      ],
+      "doors": [
+        {"id": "cua_chinh", "type": "cua_chinh", "pos": [2, 9], "facing_deg": 0}
+      ],
+      "fixtures": [
+        {"id": "giuong", "type": "giuong", "pos": [6, 2.5], "facing_deg": 0, "room": "phong_ngu"},
+        {"id": "bep_nau", "type": "bep_nau", "pos": [5, 6.5], "facing_deg": 90, "room": "bep"}
+      ]
+    }
+  ]
+}

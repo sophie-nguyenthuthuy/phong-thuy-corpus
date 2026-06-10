@@ -1,0 +1,121 @@
+school: huyen_khong
+school_label: "Huyền Không phi tinh (tam nguyên cửu vận)"
+school_sources:
+  - "Thẩm Thị Huyền Không Học (沈氏玄空學), Thẩm Trúc Nhưng"
+notes: >
+  Tinh bàn lập theo vận (mặc định vận 9, 2024-2043, ghi đè bằng meta.van),
+  tọa-hướng lấy theo 24 sơn từ meta.facing_deg. Trường phái này CỐ Ý cho
+  kết quả khác Bát Trạch trên cùng một mặt bằng — đo lường mức vênh giữa
+  trường phái là một mục tiêu của corpus (xem docs/BENCHMARK.md).
+
+rules:
+  - id: HK-001
+    ten: "Vượng tinh đáo hướng (hướng đắc vượng khí)"
+    name_en: "Current-period water star arrives at the facing palace"
+    school: huyen_khong
+    status: stable
+    severity: major
+    tags: [huong, tai_loc]
+    predicate:
+      fn: hk_vuong_huong
+      args: {}
+    rationale_vi: >
+      Hướng tinh đương vận tại cung hướng chủ tài lộc hanh thông; không đạt
+      không phải là 'xấu' tuyệt đối nhưng mất cách cục tốt nhất của vận.
+    sources:
+      - {type: classical, ref: "Thẩm Thị Huyền Không Học", locator: "luận vượng sơn vượng hướng"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: nha_ong_thuan, expect: fail}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: HK-002
+    ten: "Vượng sơn đáo tọa (tọa đắc vượng sơn)"
+    name_en: "Current-period mountain star arrives at the sitting palace"
+    school: huyen_khong
+    status: stable
+    severity: minor
+    tags: [toa, nhan_dinh]
+    predicate:
+      fn: hk_vuong_son
+      args: {}
+    rationale_vi: "Sơn tinh đương vận tại cung tọa chủ nhân đinh, sức khỏe."
+    sources:
+      - {type: classical, ref: "Thẩm Thị Huyền Không Học", locator: "luận vượng sơn vượng hướng"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: HK-003
+    ten: "Không phạm thượng sơn hạ thủy"
+    name_en: "Avoid the reversed (up-the-mountain, down-the-water) configuration"
+    school: huyen_khong
+    status: stable
+    severity: critical
+    tags: [toa, huong]
+    predicate:
+      fn: hk_khong_thuong_son_ha_thuy
+      args: {}
+    rationale_vi: >
+      Vượng sơn tinh bay tới hướng, vượng hướng tinh rơi về tọa — cách cục
+      đảo ngược, "tổn đinh phá tài", xấu nhất trong huyền không.
+    sources:
+      - {type: classical, ref: "Thẩm Thị Huyền Không Học", locator: "luận thượng sơn hạ thủy"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: HK-004
+    ten: "Cửa chính tránh cung có Ngũ hoàng"
+    name_en: "Main door avoids the palace holding star 5"
+    school: huyen_khong
+    status: stable
+    severity: critical
+    tags: [cua_chinh, ngu_hoang]
+    predicate:
+      fn: hk_tranh_sao
+      args: {target: cua_chinh, stars: [5], layers: [huong]}
+    rationale_vi: >
+      Ngũ hoàng Liêm Trinh là đại sát tinh khi thất vận; cửa chính (động khẩu)
+      tại cung có hướng tinh 5 kích hoạt sát khí.
+    sources:
+      - {type: classical, ref: "Thẩm Thị Huyền Không Học", locator: "luận ngũ hoàng"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: HK-005
+    ten: "Giường tránh cung có sao 5 (sơn hoặc hướng)"
+    name_en: "Bed avoids palaces holding star 5 on either layer"
+    school: huyen_khong
+    status: stable
+    severity: major
+    tags: [giuong, ngu_hoang]
+    predicate:
+      fn: hk_tranh_sao
+      args: {target: giuong, stars: [5], layers: [huong, son]}
+    rationale_vi: >
+      Chỗ ngủ là nơi lưu trú lâu nhất; tránh Ngũ hoàng cả hai tầng sao.
+      Nhị hắc (2) cũng nên tránh nhưng để ở mức khuyến nghị (xem HK-006).
+    sources:
+      - {type: classical, ref: "Thẩm Thị Huyền Không Học", locator: "luận ngũ hoàng"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: can_ho_van8, expect: fail}
+
+  - id: HK-006
+    ten: "Cửa chính / giường / bếp tránh cung tổ hợp 2-5"
+    name_en: "Door, bed and stove avoid palaces with the 2-5 combination"
+    school: huyen_khong
+    status: stable
+    severity: major
+    tags: [cua_chinh, giuong, bep, nhi_hac, ngu_hoang]
+    predicate:
+      fn: hk_tranh_25_dong_cung
+      args: {targets: [cua_chinh, giuong, bep_nau]}
+    rationale_vi: "Nhị hắc + Ngũ hoàng đồng cung là tổ hợp bệnh phù - tai họa kinh điển."
+    sources:
+      - {type: classical, ref: "Thẩm Thị Huyền Không Học", locator: "luận tinh đoán: 2-5 giao gia"}
+    tests:
+      - {fixture: can_ho_bac, expect: pass}
+      - {fixture: nha_ong_thuan, expect: pass}

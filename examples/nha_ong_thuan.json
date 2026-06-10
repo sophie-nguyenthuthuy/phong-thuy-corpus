@@ -1,0 +1,69 @@
+{
+  "id": "nha_ong_thuan",
+  "_comment": "Nhà ống 4x20m hướng Nam, gia chủ nam 1988 (mệnh Chấn, Đông tứ). Bố trí thuận: hầu hết luật Bát Trạch / hình thế / quy chuẩn đều đạt. Vận 9 tọa Tý hướng Ngọ là cách song tinh đáo tọa nên KHÔNG đạt vượng tinh đáo hướng (HK-001) — ví dụ điển hình về vênh giữa trường phái.",
+  "meta": {
+    "building_type": "nha_ong",
+    "facing_deg": 180,
+    "north_deg": 0,
+    "floors": 3,
+    "alley_width_m": 8,
+    "has_mezzanine": false
+  },
+  "owner": {"birth_year": 1988, "gender": "nam"},
+  "levels": [
+    {
+      "level": 0,
+      "clear_height_m": 3.8,
+      "rooms": [
+        {"id": "phong_khach_0", "type": "phong_khach", "x": 0, "y": 0, "w": 4, "h": 6},
+        {"id": "wc_0", "type": "wc", "x": 0, "y": 6, "w": 1.5, "h": 2.5, "clear_height_m": 2.4},
+        {"id": "kho_0", "type": "kho", "x": 1.5, "y": 6, "w": 2.5, "h": 2.5},
+        {"id": "hanh_lang_0", "type": "hanh_lang", "x": 0, "y": 8.5, "w": 4, "h": 1.5},
+        {"id": "bep_0", "type": "bep", "x": 0, "y": 10, "w": 4, "h": 5},
+        {"id": "san_0", "type": "san", "x": 0, "y": 15, "w": 4, "h": 5}
+      ],
+      "doors": [
+        {"id": "cua_chinh", "type": "cua_chinh", "pos": [2, 0], "facing_deg": 180},
+        {"id": "cua_hau", "type": "cua_hau", "pos": [0.5, 20], "facing_deg": 0},
+        {"id": "cua_wc_0", "type": "cua_wc", "pos": [1.5, 7.25], "facing_deg": 90, "room": "wc_0"}
+      ],
+      "fixtures": [
+        {"id": "bep_nau", "type": "bep_nau", "pos": [3.5, 12], "facing_deg": 0, "room": "bep_0"},
+        {"id": "cau_thang", "type": "cau_thang", "pos": [2.75, 7.25], "room": "kho_0", "attrs": {"width_m": 0.95}}
+      ]
+    },
+    {
+      "level": 1,
+      "clear_height_m": 3.2,
+      "rooms": [
+        {"id": "ngu_1", "type": "phong_ngu", "x": 0, "y": 0, "w": 4, "h": 6, "attrs": {"window": true}},
+        {"id": "wc_1", "type": "wc", "x": 0, "y": 6, "w": 1.5, "h": 2.5, "clear_height_m": 2.4},
+        {"id": "hl_1a", "type": "hanh_lang", "x": 1.5, "y": 6, "w": 2.5, "h": 2.5},
+        {"id": "hl_1b", "type": "hanh_lang", "x": 0, "y": 8.5, "w": 4, "h": 1.5},
+        {"id": "ngu_2", "type": "phong_ngu", "x": 0, "y": 10, "w": 4, "h": 5, "attrs": {"window": true}},
+        {"id": "bc_1", "type": "ban_cong", "x": 0, "y": 15, "w": 4, "h": 5}
+      ],
+      "doors": [
+        {"id": "cua_ngu_2", "type": "cua_phong", "pos": [0.7, 10], "facing_deg": 0, "room": "ngu_2"}
+      ],
+      "fixtures": [
+        {"id": "giuong", "type": "giuong", "pos": [3, 13.6], "facing_deg": 0, "room": "ngu_2"},
+        {"id": "guong", "type": "guong", "pos": [0.3, 13], "facing_deg": 180, "room": "ngu_2"}
+      ]
+    },
+    {
+      "level": 2,
+      "clear_height_m": 3.0,
+      "rooms": [
+        {"id": "san_thuong", "type": "san_thuong", "x": 0, "y": 0, "w": 4, "h": 10},
+        {"id": "phong_tho", "type": "phong_tho", "x": 0, "y": 10, "w": 4, "h": 5},
+        {"id": "bc_2", "type": "ban_cong", "x": 0, "y": 15, "w": 4, "h": 5}
+      ],
+      "doors": [],
+      "fixtures": [
+        {"id": "ban_tho", "type": "ban_tho", "pos": [2, 14], "facing_deg": 180, "room": "phong_tho",
+         "attrs": {"under_stairs": false, "wc_above": false}}
+      ]
+    }
+  ]
+}

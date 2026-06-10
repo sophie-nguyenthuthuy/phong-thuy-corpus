@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sophie-nguyenthuthuy/phong-thuy-corpus/schema/plan.schema.json",
+  "title": "Plan graph — mặt bằng cho phong-thuy-corpus",
+  "type": "object",
+  "required": ["id", "meta", "levels"],
+  "properties": {
+    "id": {"type": "string"},
+    "meta": {
+      "type": "object",
+      "required": ["facing_deg"],
+      "properties": {
+        "building_type": {"enum": ["nha_ong", "can_ho", "biet_thu", "khac"]},
+        "facing_deg": {"type": "number", "description": "Phương vị la bàn hướng nhà (0=Bắc, 90=Đông)"},
+        "north_deg": {"type": "number", "default": 0, "description": "Phương vị la bàn của trục +y bản vẽ"},
+        "floors": {"type": "integer", "minimum": 1},
+        "van": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Vận huyền không; mặc định vận hiện hành (9)"},
+        "alley_width_m": {"type": "number"},
+        "has_mezzanine": {"type": "boolean", "default": false}
+      }
+    },
+    "owner": {
+      "type": ["object", "null"],
+      "required": ["birth_year", "gender"],
+      "properties": {
+        "birth_year": {"type": "integer", "description": "Năm sinh ÂM LỊCH (sinh trước Lập xuân phải lùi 1 năm)"},
+        "gender": {"enum": ["nam", "nu"]}
+      }
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["level", "rooms"],
+        "properties": {
+          "level": {"type": "integer"},
+          "clear_height_m": {"type": "number"},
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "x", "y", "w", "h"],
+              "properties": {
+                "id": {"type": "string"},
+                "type": {"enum": ["phong_khach", "phong_ngu", "bep", "wc", "phong_tho", "phong_an", "hanh_lang", "kho", "san", "san_thuong", "ban_cong", "gieng_troi", "khac"]},
+                "x": {"type": "number"}, "y": {"type": "number"},
+                "w": {"type": "number"}, "h": {"type": "number"},
+                "clear_height_m": {"type": "number"},
+                "attrs": {"type": "object", "properties": {"window": {"type": "boolean"}}}
+              }
+            }
+          },
+          "doors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "pos", "facing_deg"],
+              "properties": {
+                "id": {"type": "string"},
+                "type": {"enum": ["cua_chinh", "cua_hau", "cua_phong", "cua_wc", "cua_so", "khac"]},
+                "pos": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                "facing_deg": {"type": "number"},
+                "room": {"type": "string"}
+              }
+            }
+          },
+          "fixtures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "pos"],
+              "properties": {
+                "id": {"type": "string"},
+                "type": {"enum": ["bep_nau", "giuong", "ban_tho", "guong", "cau_thang", "ban_lam_viec", "khac"]},
+                "pos": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                "facing_deg": {"type": "number"},
+                "room": {"type": "string"},
+                "attrs": {
+                  "type": "object",
+                  "properties": {
+                    "under_beam": {"type": "boolean"},
+                    "under_stairs": {"type": "boolean"},
+                    "wc_above": {"type": "boolean"},
+                    "width_m": {"type": "number"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

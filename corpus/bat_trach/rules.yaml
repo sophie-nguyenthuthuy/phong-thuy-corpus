@@ -1,0 +1,164 @@
+school: bat_trach
+school_label: "Bát Trạch (Đông tứ / Tây tứ trạch, du niên bát biến)"
+school_sources:
+  - "Bát Trạch Minh Kính (八宅明鏡), Nhược Quan đạo nhân, đời Thanh"
+  - "Dương Trạch Tam Yếu (陽宅三要), Triệu Cửu Phong: môn - chủ - táo"
+notes: >
+  Cung mệnh tính theo năm sinh âm lịch và giới tính. Cát: Sinh Khí, Thiên Y,
+  Diên Niên, Phục Vị. Hung: Tuyệt Mệnh, Ngũ Quỷ, Lục Sát, Họa Hại.
+
+rules:
+  - id: BT-001
+    ten: "Cửa chính mở về hướng cát của mệnh chủ"
+    name_en: "Main door faces an auspicious direction for the owner's trigram"
+    school: bat_trach
+    status: stable
+    severity: major
+    tags: [cua_chinh, huong]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_cua_chinh_huong_cat
+      args: {}
+    rationale_vi: >
+      Môn (cửa chính) là yếu tố thứ nhất trong tam yếu môn-chủ-táo; hướng cửa
+      lấy du niên với cung mệnh gia chủ, cần rơi vào tứ cát tinh.
+    sources:
+      - {type: classical, ref: "Dương Trạch Tam Yếu", locator: "luận môn", note: "bản dịch phổ thông tiếng Việt"}
+      - {type: classical, ref: "Bát Trạch Minh Kính", locator: "đại du niên ca quyết"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+      - {fixture: can_ho_van8, expect: not_applicable}
+
+  - id: BT-002
+    ten: "Bếp tọa cung hung (tọa hung)"
+    name_en: "Stove sits in an inauspicious sector"
+    school: bat_trach
+    status: stable
+    severity: major
+    tags: [bep, toa]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_fixture_toa
+      args: {fixture_type: bep_nau, want: hung}
+    rationale_vi: >
+      Táo vị cần "tọa hung hướng cát": đặt bếp đè lên cung hung để trấn áp
+      hung khí, mặt bếp quay về hướng cát.
+    sources:
+      - {type: classical, ref: "Dương Trạch Tam Yếu", locator: "luận táo"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: BT-003
+    ten: "Bếp quay mặt về hướng cát (hướng cát)"
+    name_en: "Stove faces an auspicious direction"
+    school: bat_trach
+    status: stable
+    severity: minor
+    tags: [bep, huong]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_fixture_huong
+      args: {fixture_type: bep_nau, want: cat}
+    rationale_vi: "Vế 'hướng cát' của nguyên tắc tọa hung hướng cát."
+    sources:
+      - {type: classical, ref: "Dương Trạch Tam Yếu", locator: "luận táo"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: BT-004
+    ten: "Giường ngủ đặt tại cung cát"
+    name_en: "Bed sits in an auspicious sector"
+    school: bat_trach
+    status: stable
+    severity: major
+    tags: [giuong, toa]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_fixture_toa
+      args: {fixture_type: giuong, want: cat}
+    rationale_vi: "Chủ (phòng ngủ/giường) là yếu tố thứ hai trong tam yếu; nên đặt tại tứ cát."
+    sources:
+      - {type: classical, ref: "Dương Trạch Tam Yếu", locator: "luận chủ phòng"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: BT-005
+    ten: "Đầu giường quay về hướng cát"
+    name_en: "Bed head points to an auspicious direction"
+    school: bat_trach
+    status: stable
+    severity: minor
+    tags: [giuong, huong]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_fixture_huong
+      args: {fixture_type: giuong, want: cat}
+    rationale_vi: "Hướng đầu giường lấy du niên với cung mệnh, ưu tiên Sinh Khí / Thiên Y."
+    sources:
+      - {type: classical, ref: "Bát Trạch Minh Kính", locator: "luận sàng vị"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: BT-006
+    ten: "Bàn thờ đặt tại cung cát"
+    name_en: "Ancestral altar sits in an auspicious sector"
+    school: bat_trach
+    status: stable
+    severity: major
+    tags: [ban_tho, toa]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_fixture_toa
+      args: {fixture_type: ban_tho, want: cat}
+    rationale_vi: >
+      Bàn thờ gia tiên trong thực hành Việt Nam được xem là "chủ tĩnh" quan
+      trọng nhất của dương trạch, cần tọa cung cát của mệnh chủ.
+    sources:
+      - {type: classical, ref: "Bát Trạch Minh Kính", locator: "suy rộng từ luận chủ vị"}
+      - {type: folk, ref: "Thực hành thờ cúng gia tiên Việt Nam", note: "vị trí bàn thờ là đặc thù VN, không có trong nguyên điển Trung Hoa"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: BT-007
+    ten: "Khu vệ sinh đặt tại cung hung"
+    name_en: "Bathroom occupies an inauspicious sector"
+    school: bat_trach
+    status: stable
+    severity: minor
+    tags: [wc, toa]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_room_toa
+      args: {room_type: wc, want: hung}
+    rationale_vi: "WC mang uế khí, đặt ở cung hung để 'dĩ độc trị độc', tránh chiếm cung cát."
+    sources:
+      - {type: classical, ref: "Bát Trạch Minh Kính", locator: "luận xí vị"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: BT-008
+    ten: "Trạch mệnh tương phối (Đông tứ mệnh ở Đông tứ trạch)"
+    name_en: "House group matches owner group (East/West four houses)"
+    school: bat_trach
+    status: stable
+    severity: major
+    tags: [trach, toa]
+    applies_to: {requires: [owner]}
+    predicate:
+      fn: bt_trach_menh_hop
+      args: {}
+    rationale_vi: >
+      Trạch quái lấy theo hướng tọa của nhà; Đông tứ mệnh nên ở Đông tứ trạch
+      (Khảm Ly Chấn Tốn), Tây tứ mệnh nên ở Tây tứ trạch (Càn Khôn Cấn Đoài).
+    sources:
+      - {type: classical, ref: "Bát Trạch Minh Kính", locator: "đông tây tứ trạch luận"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}

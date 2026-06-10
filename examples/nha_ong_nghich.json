@@ -1,0 +1,67 @@
+{
+  "id": "nha_ong_nghich",
+  "_comment": "Nhà ống 4x20m hướng Nam, gia chủ nam 1985 (mệnh Càn, Tây tứ) — phản ví dụ: phạm xuyên tâm sát, bếp trung cung đối cửa WC và cửa chính, bàn thờ kề WC dưới gầm thang, thang 0.8m, 5 tầng trong hẻm 4m.",
+  "meta": {
+    "building_type": "nha_ong",
+    "facing_deg": 180,
+    "north_deg": 0,
+    "floors": 5,
+    "alley_width_m": 4,
+    "has_mezzanine": false
+  },
+  "owner": {"birth_year": 1985, "gender": "nam"},
+  "levels": [
+    {
+      "level": 0,
+      "clear_height_m": 3.2,
+      "rooms": [
+        {"id": "phong_khach_0", "type": "phong_khach", "x": 0, "y": 0, "w": 4, "h": 7.6},
+        {"id": "wc_0", "type": "wc", "x": 0, "y": 7.6, "w": 1.4, "h": 2, "clear_height_m": 2.2},
+        {"id": "bep_0", "type": "bep", "x": 1.4, "y": 7.6, "w": 2.6, "h": 3.4},
+        {"id": "hl_0", "type": "hanh_lang", "x": 0, "y": 9.6, "w": 1.4, "h": 1.4},
+        {"id": "phong_an_0", "type": "phong_an", "x": 0, "y": 11, "w": 4, "h": 4},
+        {"id": "kho_0", "type": "kho", "x": 0, "y": 15, "w": 4, "h": 5}
+      ],
+      "doors": [
+        {"id": "cua_chinh", "type": "cua_chinh", "pos": [2, 0], "facing_deg": 180},
+        {"id": "cua_hau", "type": "cua_hau", "pos": [2, 20], "facing_deg": 0},
+        {"id": "cua_wc_0", "type": "cua_wc", "pos": [1.4, 8.4], "facing_deg": 90, "room": "wc_0"}
+      ],
+      "fixtures": [
+        {"id": "bep_nau", "type": "bep_nau", "pos": [2, 9.5], "facing_deg": 180, "room": "bep_0"},
+        {"id": "cau_thang", "type": "cau_thang", "pos": [2, 5], "room": "phong_khach_0", "attrs": {"width_m": 0.8}}
+      ]
+    },
+    {
+      "level": 1,
+      "clear_height_m": 3.0,
+      "rooms": [
+        {"id": "phong_tho_1", "type": "phong_tho", "x": 0, "y": 0, "w": 4, "h": 4},
+        {"id": "wc_1", "type": "wc", "x": 0, "y": 4, "w": 1.4, "h": 2, "clear_height_m": 2.2},
+        {"id": "hl_1", "type": "hanh_lang", "x": 1.4, "y": 4, "w": 2.6, "h": 4},
+        {"id": "ngu_1", "type": "phong_ngu", "x": 0, "y": 8, "w": 4, "h": 4, "attrs": {"window": true}},
+        {"id": "khac_1", "type": "khac", "x": 0, "y": 12, "w": 4, "h": 8}
+      ],
+      "doors": [
+        {"id": "cua_ngu_1", "type": "cua_phong", "pos": [3.3, 8], "facing_deg": 0, "room": "ngu_1"}
+      ],
+      "fixtures": [
+        {"id": "ban_tho", "type": "ban_tho", "pos": [2, 2], "facing_deg": 180, "room": "phong_tho_1",
+         "attrs": {"under_stairs": true, "wc_above": true}},
+        {"id": "giuong", "type": "giuong", "pos": [3.3, 10.2], "facing_deg": 0, "room": "ngu_1",
+         "attrs": {"under_beam": true}},
+        {"id": "guong", "type": "guong", "pos": [3.3, 11.8], "facing_deg": 180, "room": "ngu_1"}
+      ]
+    },
+    {
+      "level": 2,
+      "clear_height_m": 3.0,
+      "rooms": [
+        {"id": "san_thuong_2", "type": "san_thuong", "x": 0, "y": 0, "w": 4, "h": 12},
+        {"id": "kho_2", "type": "kho", "x": 0, "y": 12, "w": 4, "h": 8}
+      ],
+      "doors": [],
+      "fixtures": []
+    }
+  ]
+}

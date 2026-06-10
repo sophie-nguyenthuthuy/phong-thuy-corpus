@@ -1,0 +1,28 @@
+{
+  "id": "can_ho_van8",
+  "_comment": "Studio 24.4m2, vận 8 tọa Thìn hướng Tuất — cách thượng sơn hạ thủy kinh điển của vận 8; cửa chính và giường rơi cung Khảm có hướng tinh Ngũ hoàng; đồng thời vi phạm hàng loạt QCVN 04:2021/BXD. Không có thông tin gia chủ nên nhóm Bát Trạch là not_applicable.",
+  "meta": {
+    "building_type": "can_ho",
+    "facing_deg": 300,
+    "north_deg": 0,
+    "floors": 1,
+    "van": 8
+  },
+  "levels": [
+    {
+      "level": 0,
+      "clear_height_m": 2.5,
+      "rooms": [
+        {"id": "phong_khach", "type": "phong_khach", "x": 0, "y": 0, "w": 4, "h": 3.5},
+        {"id": "phong_ngu", "type": "phong_ngu", "x": 0, "y": 3.5, "w": 3, "h": 2.8, "attrs": {"window": false}},
+        {"id": "wc", "type": "wc", "x": 3, "y": 3.5, "w": 1, "h": 2, "clear_height_m": 2.2}
+      ],
+      "doors": [
+        {"id": "cua_chinh", "type": "cua_chinh", "pos": [2, 6.3], "facing_deg": 0}
+      ],
+      "fixtures": [
+        {"id": "giuong", "type": "giuong", "pos": [1.5, 5.8], "facing_deg": 0, "room": "phong_ngu"}
+      ]
+    }
+  ]
+}

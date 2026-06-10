@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this corpus or engine, please cite it as below."
+title: "phong-thuy-corpus: an open, machine-checkable corpus of Vietnamese phong thủy and building-regulation rules for floor plans"
+version: 0.1.0
+date-released: 2026-06-10
+license: MIT
+abstract: >
+  A versioned corpus of dương trạch feng shui rules (Bát Trạch, Huyền Không
+  phi tinh, form-school taboos) and Vietnamese building regulations
+  (QCVN 04:2021/BXD, TCVN 9411:2012), each encoded as an executable predicate
+  over a floor-plan graph with classical source citation, school attribution,
+  severity, and test cases — plus a reference checker and an inter-school
+  conflict benchmark. Schools are first-class parameters: the corpus measures
+  doctrinal disagreement instead of silently picking one school.
+keywords:
+  - feng shui
+  - phong thuy
+  - constraint satisfaction
+  - generative floor plans
+  - norm formalization
+  - Vietnam
+repository-code: "https://github.com/sophie-nguyenthuthuy/phong-thuy-corpus"

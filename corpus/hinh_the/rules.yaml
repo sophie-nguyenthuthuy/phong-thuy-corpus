@@ -1,0 +1,242 @@
+school: hinh_the
+school_label: "Hình thế / loan đầu + kiêng kỵ phổ biến trong thực hành VN"
+school_sources:
+  - "Dương Trạch Tam Yếu (陽宅三要)"
+  - "Khẩu quyết dương trạch lưu truyền trong thực hành Việt Nam"
+notes: >
+  Các luật hình học không phụ thuộc mệnh chủ. Luật gốc dân gian được gắn
+  nhãn type: folk và status: needs_review — đây là phân cấp độ tin cậy
+  nguồn có chủ đích của corpus, không phải thiếu sót.
+
+rules:
+  - id: HT-001
+    ten: "Cửa chính không thẳng hàng cửa hậu (xuyên tâm sát)"
+    name_en: "Front door must not align with back door"
+    school: hinh_the
+    status: stable
+    severity: major
+    tags: [cua_chinh, cua_hau, truc_khi]
+    predicate:
+      fn: ht_doors_not_aligned
+      args: {a: cua_chinh, b: cua_hau, tol: 0.6}
+    rationale_vi: >
+      Hai cửa đối thẳng tạo trục khí xuyên suốt, khí vào rồi thoát ngay
+      ("tiền môn thông hậu môn, nhân tài lưỡng tán") — đặc biệt phổ biến
+      ở nhà ống có cửa trước và cửa sau cùng trục.
+    sources:
+      - {type: classical, ref: "Dương Trạch Tam Yếu", locator: "luận môn"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-002
+    ten: "Bếp không nhìn thẳng cửa khu vệ sinh"
+    name_en: "Stove must not directly face the bathroom door"
+    school: hinh_the
+    status: stable
+    severity: major
+    tags: [bep, wc]
+    predicate:
+      fn: ht_fixture_not_facing
+      args: {fixture_type: bep_nau, target_door_type: cua_wc, max_dist: 4.0, angle_tol: 30}
+    rationale_vi: "Táo khẩu đối xí môn: hỏa môn đón uế khí, kỵ về vệ sinh lẫn quan niệm."
+    sources:
+      - {type: classical, ref: "Dương Trạch Tam Yếu", locator: "luận táo"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-003
+    ten: "Bếp không nhìn thẳng cửa chính (khai môn kiến táo)"
+    name_en: "Stove must not be visible straight from the main door"
+    school: hinh_the
+    status: stable
+    severity: major
+    tags: [bep, cua_chinh]
+    predicate:
+      fn: ht_fixture_not_facing
+      args: {fixture_type: bep_nau, target_door_type: cua_chinh, max_dist: 12.0, angle_tol: 30}
+    rationale_vi: "\"Khai môn kiến táo, tiền tài đa hao\" — mở cửa thấy bếp."
+    sources:
+      - {type: classical, ref: "Dương Trạch Tam Yếu", locator: "luận táo"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-004
+    ten: "Phòng bếp không kề vách khu vệ sinh"
+    name_en: "Kitchen should not share a wall with the bathroom"
+    school: hinh_the
+    status: needs_review
+    severity: minor
+    tags: [bep, wc]
+    predicate:
+      fn: ht_fixture_room_not_adjacent
+      args: {fixture_type: bep_nau, room_type: wc}
+    rationale_vi: >
+      Thủy hỏa tương xung và lý do vệ sinh; trong nhà ống hiện đại thường
+      khó tránh hoàn toàn nên xếp mức minor.
+    sources:
+      - {type: folk, ref: "Khẩu quyết dương trạch VN", note: "phổ biến trong tư vấn hiện đại, không thấy trong nguyên điển"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-005
+    ten: "Giường không nằm dưới dầm/xà ngang"
+    name_en: "Bed must not lie under an exposed beam"
+    school: hinh_the
+    status: stable
+    severity: minor
+    tags: [giuong]
+    predicate:
+      fn: ht_fixture_attr
+      args: {fixture_type: giuong, attr: under_beam}
+    rationale_vi: "Hoành lương áp đỉnh — cảm giác đè nén, ngủ không sâu."
+    sources:
+      - {type: classical, ref: "Dương Trạch Thập Thư", locator: "luận phòng ốc nội hình"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-006
+    ten: "Gương không chiếu thẳng vào giường"
+    name_en: "Mirror must not face the bed"
+    school: hinh_the
+    status: stable
+    severity: minor
+    tags: [guong, giuong]
+    predicate:
+      fn: ht_fixture_not_facing
+      args: {fixture_type: guong, target_fixture_type: giuong, max_dist: 4.0, angle_tol: 30, same_room: true}
+    rationale_vi: "Kính chiếu sàng — giật mình khi tỉnh giấc; kiêng kỵ phổ biến."
+    sources:
+      - {type: folk, ref: "Khẩu quyết dương trạch VN"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-007
+    ten: "Giường không thẳng trục cửa phòng"
+    name_en: "Bed must not align with the bedroom door axis"
+    school: hinh_the
+    status: stable
+    severity: minor
+    tags: [giuong, cua_phong]
+    predicate:
+      fn: ht_bed_not_aligned_room_door
+      args: {tol: 0.6}
+    rationale_vi: "Môn xung sàng — luồng khí từ cửa đâm thẳng vào giường."
+    sources:
+      - {type: classical, ref: "Dương Trạch Thập Thư", locator: "luận phòng ốc nội hình"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-008
+    ten: "Bàn thờ không kề vách / không nằm dưới khu vệ sinh"
+    name_en: "Altar must not adjoin or sit beneath a bathroom"
+    school: hinh_the
+    status: stable
+    severity: critical
+    tags: [ban_tho, wc]
+    predicate:
+      fn: ht_fixture_room_not_adjacent
+      args: {fixture_type: ban_tho, room_type: wc, also_attr: wc_above}
+    rationale_vi: >
+      Uế khí phạm nơi thờ tự là kiêng kỵ nặng nhất trong thực hành thờ cúng
+      gia tiên Việt Nam; gồm cả trường hợp WC tầng trên đè lên bàn thờ.
+    sources:
+      - {type: folk, ref: "Thực hành thờ cúng gia tiên Việt Nam", note: "đồng thuận rộng giữa các trường phái tư vấn VN"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-009
+    ten: "Bàn thờ không đặt dưới gầm cầu thang"
+    name_en: "Altar must not sit under a staircase"
+    school: hinh_the
+    status: stable
+    severity: major
+    tags: [ban_tho, cau_thang]
+    predicate:
+      fn: ht_fixture_attr
+      args: {fixture_type: ban_tho, attr: under_stairs}
+    rationale_vi: "Người qua lại giẫm bên trên nơi thờ tự — bất kính."
+    sources:
+      - {type: folk, ref: "Thực hành thờ cúng gia tiên Việt Nam"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-010
+    ten: "Bàn thờ nên đặt ở tầng cao nhất (nhà ống)"
+    name_en: "Altar preferably on the top floor (tube house practice)"
+    school: hinh_the
+    status: stable
+    severity: info
+    tags: [ban_tho]
+    applies_to: {building_types: [nha_ong, biet_thu]}
+    predicate:
+      fn: ht_altar_on_top_level
+      args: {}
+    rationale_vi: >
+      Tập quán nhà ống VN: phòng thờ ở tầng thượng để không gian phía trên
+      bàn thờ thanh tịnh, không ai đi lại bên trên.
+    sources:
+      - {type: folk, ref: "Thực hành thờ cúng gia tiên Việt Nam"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-011
+    ten: "Cầu thang không đổ thẳng ra cửa chính"
+    name_en: "Staircase must not discharge straight at the main door"
+    school: hinh_the
+    status: stable
+    severity: minor
+    tags: [cau_thang, cua_chinh]
+    predicate:
+      fn: ht_stairs_not_aligned_main_door
+      args: {tol: 0.6}
+    rationale_vi: "Lâu thê trực xung môn — khí theo thang thoát thẳng ra cửa."
+    sources:
+      - {type: classical, ref: "Dương Trạch Thập Thư", locator: "luận phòng ốc nội hình"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-012
+    ten: "Bếp không đặt tại trung cung"
+    name_en: "Stove must not occupy the central palace"
+    school: hinh_the
+    status: stable
+    severity: major
+    tags: [bep, trung_cung]
+    predicate:
+      fn: ht_not_in_trung_cung
+      args: {fixture_type: bep_nau}
+    rationale_vi: "Hỏa thiêu tâm trạch — trung cung là 'trái tim' của nhà, kỵ hỏa và uế."
+    sources:
+      - {type: classical, ref: "Dương Trạch Thập Thư", locator: "luận trạch tâm"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: fail}
+
+  - id: HT-013
+    ten: "Khu vệ sinh không đặt tại trung cung"
+    name_en: "Bathroom must not occupy the central palace"
+    school: hinh_the
+    status: stable
+    severity: critical
+    tags: [wc, trung_cung]
+    predicate:
+      fn: ht_not_in_trung_cung
+      args: {room_type: wc}
+    rationale_vi: "Uế khí trấn trạch tâm — kiêng kỵ nặng, đồng thuận mọi trường phái."
+    sources:
+      - {type: classical, ref: "Dương Trạch Thập Thư", locator: "luận trạch tâm"}
+    tests:
+      - {fixture: nha_ong_thuan, expect: pass}
+      - {fixture: nha_ong_nghich, expect: pass}
+      - {fixture: can_ho_bac, expect: pass}
